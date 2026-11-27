@@ -1,5 +1,5 @@
 {
-    'name': 'Productos No Aptos para Venta',
+    'name': 'Productos No Aptos para Venta - Demo',
     'version': '20.0.1.0.0',
     'summary': 'Registro y aprobación de productos para reparar, merma o destrucción',
     'author': 'Brian Marquez',

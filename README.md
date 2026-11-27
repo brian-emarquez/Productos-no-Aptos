@@ -69,7 +69,30 @@ docker compose down             # Detener sin borrar datos
 docker compose down -v          # Detener y borrar los volúmenes (borra la base de datos)
 ```
 
-Después de modificar el módulo: reinicia Odoo y pulsa **Actualizar** en el módulo desde Aplicaciones.
+Después de modificar el módulo: reinicia Odoo y pulsa **Actualizar** en el módulo desde Aplicaciones, o usa el comando `actualizar` (abajo).
+
+## Comando `actualizar` (reiniciar + actualizar en un paso)
+
+Detiene Odoo, actualiza los módulos de `./addons` en la base `odoo20` y vuelve a iniciar Odoo.
+
+```bash
+./actualizar.sh                       # WSL / Linux: todos los módulos de ./addons
+./actualizar.sh productos_no_aptos    # solo un módulo (varios separados por coma)
+DB=otra_base ./actualizar.sh          # otra base de datos
+```
+
+```powershell
+.\actualizar.ps1                       # Windows PowerShell (ejecuta actualizar.sh dentro de WSL)
+.\actualizar.ps1 productos_no_aptos -Db otra_base
+```
+
+Para tenerlo como una sola palabra en PowerShell, ejecuta una vez:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu\home\brian\odoo20\instalar-comando.ps1
+```
+
+Luego, en cualquier ventana nueva de PowerShell, escribe `actualizar`. En WSL puedes añadir `alias actualizar='~/odoo20/actualizar.sh'` a `~/.bashrc`.
 
 > Las credenciales de `docker-compose.yml` (`odoo`/`odoo`) son solo para desarrollo local.
 
